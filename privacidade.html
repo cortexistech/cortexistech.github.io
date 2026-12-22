@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Política de Privacidade do Cortexis Vault</title><meta name="description" content="Cortexis Vault: cofre de senhas para Android, cifrado no próprio aparelho.">
+<link rel="icon" href="icone.png"><style>*{box-sizing:border-box}body{margin:0;font:17px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#13232e;background:#f4f8fa}
+header{background:#081722;color:#eef5fa}header .in{display:flex;align-items:center;gap:14px;padding:18px 24px;max-width:760px;margin:auto}
+header img{width:40px;height:40px;border-radius:10px}header a{color:#eef5fa;text-decoration:none;font-weight:650;font-size:19px}
+nav{margin-left:auto;display:flex;gap:18px}nav a{font-weight:500;font-size:15px;color:#b7c7da}nav a:hover,nav a[aria-current]{color:#4fd3e2}
+main{max-width:760px;margin:auto;padding:40px 24px 64px}h1{font-size:34px;line-height:1.2;margin:0 0 6px}h2{font-size:22px;margin:40px 0 8px}h3{font-size:18px;margin:26px 0 6px}
+a{color:#006e7e}code{font-size:.9em;background:#e3edf1;padding:1px 5px;border-radius:4px}ul{padding-left:22px}li{margin:4px 0}
+aside{border-left:3px solid #4fd3e2;background:#e8f3f6;padding:12px 16px;border-radius:0 8px 8px 0;margin:20px 0;font-size:15px}
+.hero{display:flex;gap:24px;align-items:center;margin-bottom:28px}.hero img{width:96px;height:96px;border-radius:22px}.lead{font-size:20px;color:#3d5563;margin:0}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px;margin:28px 0}.cards div{background:#fff;border:1px solid #dbe6eb;border-radius:12px;padding:16px 18px}
+.cards strong{display:block;margin-bottom:4px}footer{border-top:1px solid #dbe6eb;color:#5b7180;font-size:14px;text-align:center;padding:22px}
+@media(max-width:560px){nav{gap:12px}header .in{flex-wrap:wrap}.hero{flex-direction:column;align-items:flex-start}h1{font-size:28px}}</style></head><body>
+<header><div class="in"><img src="icone.png" alt=""><a href="index.html">Cortexis Vault</a><nav><a href="index.html">Início</a><a href="privacidade.html" aria-current="page">Privacidade</a><a href="termos.html">Termos</a></nav></div></header>
+<main><h1>Política de Privacidade do Cortexis Vault</h1><p>Última atualização: 22 de dezembro de 2026</p>
+<p>Esta Política de Privacidade descreve como o aplicativo <strong>Cortexis Vault</strong> para Android ("o Aplicativo"), antes chamado TechVault, trata dados no seu aparelho.</p>
+<aside><strong>Aviso</strong>: este documento descreve o funcionamento atual do Aplicativo e não substitui aconselhamento jurídico. Antes de distribuir o Aplicativo ao público ou publicá-lo em lojas, recomenda-se revisão por um advogado, especialmente quanto à LGPD (Brasil), ao GDPR (UE) e a outras leis aplicáveis nos países de distribuição.</aside>
+<h2>1. Resumo</h2>
+<p>O Cortexis Vault é um cofre de senhas que <strong>cifra os dados no próprio aparelho</strong>. O desenvolvedor não opera servidor para o cofre e nunca recebe o conteúdo do cofre, a senha mestra ou a chave derivada dela. O Aplicativo não usa analytics, publicidade nem relatórios automáticos de erro.</p>
+<p>Por padrão, o cofre fica apenas no aparelho. O Aplicativo só se comunica com a internet nas situações da Seção 3, sempre sem enviar o cofre em texto claro.</p>
+<h2>2. Dados tratados no aparelho</h2>
+<h3>2.1 Dados que você cadastra</h3>
+<ul><li><strong>Acesso ao cofre</strong>: e-mail e senha mestra. Os dois entram na derivação da chave do cofre. A senha mestra <strong>não é gravada</strong> em nenhuma forma. O e-mail é lembrado no aparelho para facilitar o desbloqueio.</li><li><strong>Credenciais</strong>: serviço, usuário, senha, site, notas, categoria, favorito e, opcionalmente, o aplicativo vinculado ao preenchimento automático.</li></ul>
+<h3>2.2 Como o cofre é protegido</h3>
+<ul><li>O cofre é cifrado com AES-256-GCM, com chave derivada da senha mestra e do e-mail por Argon2id (64 MiB, 3 passagens).</li><li>O arquivo fica no armazenamento privado do Aplicativo, excluído do backup automático do Android e da transferência entre aparelhos.</li><li>Uma credencial em edição no momento do bloqueio é guardada na memória, cifrada com a chave do cofre, até o próximo desbloqueio ou até o encerramento do Aplicativo.</li></ul>
+<h3>2.3 Biometria</h3>
+<p>O desbloqueio biométrico é opcional. O reconhecimento é feito pelo Android: <strong>o Aplicativo nunca recebe dados biométricos</strong>. Uma chave do Android Keystore, liberada somente após biometria forte, protege uma cópia da chave do cofre. Cadastrar uma nova biometria no aparelho invalida essa cópia, e a senha mestra volta a ser necessária.</p>
+<h3>2.4 Dados auxiliares não cifrados</h3>
+<p>Ficam no armazenamento privado do Aplicativo, sem o conteúdo do cofre:</p>
+<ul><li>o e-mail de acesso lembrado;</li><li>o histórico de segurança: nomes de eventos (como "Cofre desbloqueado") e horários, sem títulos, usuários ou senhas, limitado aos 30 mais recentes;</li><li>preferências, contagem de tentativas incorretas e estado das atualizações;</li><li>para cada passkey: domínio do site, nome de usuário da conta e pacote do aplicativo. A chave privada fica no Android Keystore e nunca sai do aparelho.</li></ul>
+<h3>2.5 Área de transferência</h3>
+<p>Ao copiar uma senha, ela é marcada como sensível para o Android e apagada após 30 segundos, desde que o Aplicativo continue em execução. Outros aplicativos com acesso à área de transferência podem lê-la nesse intervalo.</p>
+<h3>2.6 Preenchimento automático e passkeys</h3>
+<ul><li>O preenchimento atende apenas campos de aplicativos nativos vinculados por você a uma credencial, após confirmação por biometria ou senha mestra. Não preenche páginas web.</li><li>As passkeys são criadas e usadas neste aparelho com biometria. Não entram em backups e são perdidas ao desinstalar o Aplicativo.</li></ul>
+<h2>3. Comunicação com serviços externos</h2>
+<h3>3.1 Google Drive (opcional, manual)</h3>
+<p>Ao tocar em <strong>Sincronizar com Google Drive</strong>, você autoriza o acesso somente à pasta oculta do Aplicativo na sua conta (<code>appDataFolder</code>). O Aplicativo envia uma cópia <strong>já cifrada</strong> do cofre e lê as cópias cifradas de suas outras instalações. A Google armazena um arquivo que não consegue decifrar. O desenvolvedor não tem acesso à sua conta nem ao arquivo.</p>
+<p>Quem obtiver acesso à sua conta Google pode copiar o arquivo cifrado e tentar descobrir a senha mestra fora do Aplicativo, sem o limite de tentativas. Use uma senha mestra forte e a verificação em duas etapas.</p>
+<h3>3.2 Entrar com Google (opcional)</h3>
+<p>Ao vincular sua conta Google em <strong>Ajustes › Entrar com Google</strong>, o Aplicativo pede ao Google Play services somente o <strong>endereço de e-mail</strong> da conta escolhida (escopo <code>email</code>). O e-mail fica guardado no aparelho, cifrado por uma chave do Android Keystore, e serve apenas para conferir, a cada entrada, se a conta escolhida é a vinculada. Uma segunda chave do Keystore, liberada pela biometria ou pelo PIN, padrão ou senha do aparelho, protege uma cópia da chave do cofre. O Aplicativo não recebe sua senha do Google nem tokens de acesso à conta, e o desenvolvedor não recebe nenhum desses dados. Desvincular apaga o e-mail guardado e a chave.</p>
+<h3>3.3 Verificação de atualizações (edição distribuída pelo GitHub)</h3>
+<p>A edição distribuída diretamente pelo desenvolvedor consulta arquivos hospedados no GitHub (<code>gist.githubusercontent.com</code>) no máximo a cada 6 horas e quando você toca em <strong>Verificar agora</strong>. Nessas consultas, o GitHub recebe o endereço IP, a data e a identificação "Cortexis-Vault-Android". Nenhum dado do cofre ou da conta é enviado. A verificação automática pode ser desligada em Ajustes. A edição publicada em loja não faz essa consulta.</p>
+<h3>3.4 Verificação de passkeys</h3>
+<p>Ao criar ou usar uma passkey, o Aplicativo consulta a API Digital Asset Links do Google para confirmar o vínculo entre o site, o aplicativo solicitante e o certificado dele. A consulta contém o domínio do site, o pacote do aplicativo e a impressão digital do certificado, sem o seu nome de usuário ou chaves.</p>
+<h3>3.5 Arquivos escolhidos por você</h3>
+<p>Exportação, backup automático e sincronização por arquivo gravam o cofre <strong>cifrado</strong> no local escolhido no seletor do Android, que pode ser um serviço de nuvem. O tratamento desse arquivo segue as regras do serviço escolhido.</p>
+<h2>4. O que o Aplicativo não faz</h2>
+<ul><li>Não coleta dados de uso, analytics ou dados para publicidade.</li><li>Não envia relatórios automáticos de erro.</li><li>Não vende nem compartilha dados com terceiros.</li><li>Não envia o cofre em texto claro para nenhum destino.</li></ul>
+<h2>5. Exclusão de dados</h2>
+<ul><li><strong>Credenciais</strong>: exclua no próprio Aplicativo. A exclusão pode ser desfeita por alguns segundos e é propagada às cópias sincronizadas.</li><li><strong>Passkeys</strong>: remova em <strong>Ajustes › Integrações</strong>. Remova-as também na conta do site correspondente.</li><li><strong>Todos os dados locais</strong>: use <strong>Limpar armazenamento</strong> nas informações do aplicativo no Android ou desinstale o Aplicativo.</li><li><strong>Cópia no Google Drive</strong>: a desinstalação não a apaga. Remova os dados ocultos do Aplicativo nas configurações do Google Drive, em <strong>Gerenciar apps</strong>.</li><li><strong>Arquivos exportados</strong>: apague-os no local onde foram salvos.</li></ul>
+<h2>6. Recuperação de senha</h2>
+<p>O desenvolvedor <strong>não consegue recuperar a senha mestra nem o cofre</strong>. Sem a senha mestra, o acesso só é possível por biometria já configurada neste aparelho. Guarde um backup exportado e lembre a senha usada nele.</p>
+<h2>7. Seus direitos</h2>
+<p>Os direitos de acesso, correção, portabilidade e eliminação previstos na LGPD (art. 18) e no GDPR (arts. 15 a 20) são exercidos diretamente no Aplicativo: visualizar e editar credenciais, exportar o backup e excluir os dados conforme a Seção 5. O desenvolvedor não mantém registro remoto do conteúdo do cofre para consulta ou exclusão.</p>
+<h2>8. Menores de idade</h2>
+<p>O Aplicativo não é direcionado a crianças e não coleta dados de nenhum usuário, incluindo menores.</p>
+<h2>9. Segurança</h2>
+<p>Nenhum sistema é invulnerável. A proteção depende também da senha mestra e da segurança do aparelho: bloqueio de tela, atualizações do Android e ausência de aplicativos maliciosos. Detalhes técnicos e limitações conhecidas estão no documento SECURITY.md do projeto.</p>
+<h2>10. Declarações para lojas</h2>
+<p>Se o Aplicativo for publicado em lojas, revise as declarações a cada versão. Pelo funcionamento atual, o desenvolvedor não coleta dados. A sincronização opcional com o Google Drive transmite o cofre cifrado para a conta do próprio usuário, com criptografia em trânsito e em repouso. Confirme a classificação nas ferramentas de cada loja.</p>
+<h2>11. Alterações</h2>
+<p>Esta política pode mudar para refletir novas versões do Aplicativo. A data no topo indica a versão vigente. Mudanças relevantes serão informadas nas notas de versão.</p>
+<h2>12. Contato</h2>
+<p><strong>suporte@cortexistech.com</strong></p></main><footer>Cortexis Vault · Cortexis Tech · <a href="mailto:suporte@cortexistech.com">suporte@cortexistech.com</a></footer></body></html>
